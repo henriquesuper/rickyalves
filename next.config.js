@@ -8,6 +8,7 @@ const nextConfig = {
   experimental: {
     // Using latest Next.js optimizations
     optimizePackageImports: ['@mui/material', '@mui/icons-material'],
+    agentUpgrade: 'security',
   },
   // Configure image optimization for sharp
   images: {
