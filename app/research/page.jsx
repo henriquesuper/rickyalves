@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { researchPreview, researcher } from '../../components/researchData';
+import { researchPreview, researcher, hilbert16 } from '../../components/researchData';
 import { ResearchCard, PreviewNotice, OrcidLink } from '../../components/Research';
 
 export const metadata = {
@@ -15,7 +15,7 @@ export default function ResearchPage() {
     <p className="font-mono text-xs tracking-widest text-emerald-300">~/RICKY_ALVES/RESEARCH</p>
     <header className="max-w-3xl space-y-4">
       <h1 className="font-mono text-3xl font-semibold sm:text-5xl">Research Lab</h1>
-      <p className="text-lg leading-relaxed text-neutral-300">{researcher.name} · Independent researcher and software engineer. Exploring certified computation, dynamical systems and AI-assisted mathematical discovery.</p>
+      <p className="text-lg leading-relaxed text-neutral-300">{researcher.name} · Independent researcher and software engineer. Exploring formal verification, dynamical systems and AI-assisted proof.</p>
       <OrcidLink />
     </header>
     <PreviewNotice />
@@ -25,7 +25,7 @@ export default function ResearchPage() {
     </section>
     <section aria-labelledby="publications-heading" className="space-y-3 border-t border-white/10 pt-8">
       <h2 id="publications-heading" className="font-mono text-2xl text-white">&gt; Publications</h2>
-      <p className="leading-relaxed text-neutral-300">No public release or DOI is listed for this project. Publication details and citation files will appear after verification and publication approval.</p>
+      <p className="leading-relaxed text-neutral-300">Formal artifact: <a className="text-emerald-300 underline underline-offset-4" href={hilbert16.releaseUrl}>hilbert16-lean {hilbert16.release}</a>, released before the paper, which will follow. DOI pending.</p>
     </section>
     <p className="text-sm text-neutral-300">Research contact: <a className="text-emerald-300 underline" href={`mailto:${researcher.email}`}>{researcher.email}</a></p>
   </main>;
