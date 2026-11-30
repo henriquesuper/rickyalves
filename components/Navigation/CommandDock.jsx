@@ -3,9 +3,11 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import { FaTerminal } from "react-icons/fa";
 import { useRouter, usePathname } from "next/navigation";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { getLAStatus } from "@/lib/la-status";
 import { projectData, skillsData } from "../data";
+import { researchPreview, researchStatus, researcher } from "../researchData";
 
 const MODE_LABELS = {
   uplink: "UPLINK_OPEN",
@@ -27,6 +29,7 @@ const COMMANDS = [
   "cd ./bio",
   "cat skills.json",
   "ls ./work",
+  ...(researchPreview ? ["ls ./research", "cd ./research/hilbert16", "cat ./research/hilbert16/status.json", "cat orcid.id"] : []),
   "ssh uplink",
   "run ./piano.exe",
   "sudo hire_ricky",
@@ -48,6 +51,12 @@ const CommandDock = () => {
   const [histIndex, setHistIndex] = useState(-1);
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
+  const terminalToggleRef = useRef(null);
+
+  const closeTerminal = () => {
+    setTerminalOpen(false);
+    terminalToggleRef.current?.focus();
+  };
   const router = useRouter();
   const pathname = usePathname();
 
@@ -55,6 +64,7 @@ const CommandDock = () => {
     { id: "about", cmd: "cd ./bio" },
     { id: "skills", cmd: "cat skills.json" },
     { id: "projects", cmd: "ls ./work" },
+    ...(researchPreview ? [{ id: "research", cmd: "ls ./research", type: "link", path: "/research" }] : []),
     { id: "contact", cmd: "ssh uplink" },
     { id: "piano", cmd: "run ./piano.exe", type: "link", path: "/piano" },
   ];
@@ -66,7 +76,7 @@ const CommandDock = () => {
     }
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       setActiveSection(id);
     }
   }, [pathname, router]);
@@ -117,6 +127,12 @@ const CommandDock = () => {
           "  cd ./bio          jump to identity log",
           "  cat skills.json   dump loaded modules",
           "  ls ./work         list deployed constructs",
+          ...(researchPreview ? [
+            "  ls ./research     list research projects",
+            "  cd ./research/hilbert16  open project",
+            "  cat ./research/hilbert16/status.json  research snapshot",
+            "  cat orcid.id      researcher identifier",
+          ] : []),
           "  ssh uplink        open a secure channel",
           "  run ./piano.exe   execute audio subroutine",
           "  sudo hire_ricky   escalate privileges",
@@ -161,7 +177,8 @@ const CommandDock = () => {
       case "ls -la":
       case "ls -a":
         return [
-          "total 5",
+          researchPreview ? "total 6" : "total 5",
+          ...(researchPreview ? ["drwxr-xr-x  visitor  research/"] : []),
           "drwxr-xr-x  visitor  bio/",
           "drwxr-xr-x  visitor  work/",
           "-rw-r--r--  visitor  skills.json",
@@ -243,6 +260,22 @@ const CommandDock = () => {
           `total ${projectData.length} constructs deployed:`,
           ...projectData.map((p) => ({ text: `  ${p.slug.padEnd(14)} ${p.tagline}`, href: p.links.live || p.links.source })),
         ];
+
+      case "ls ./research":
+      case "ls research":
+        if (!researchPreview) return ["command not found: research"];
+        return [{ text: "  hilbert16/  [private preview]", href: "/research/hilbert16" }];
+      case "cd ./research/hilbert16":
+        if (!researchPreview) return ["command not found: research"];
+        setTerminalOpen(false);
+        router.push("/research/hilbert16");
+        return ["Opening research directory..."];
+      case "cat ./research/hilbert16/status.json":
+        if (!researchPreview) return ["command not found: research"];
+        return JSON.stringify(researchStatus(), null, 2).split("\n");
+      case "cat orcid.id":
+        if (!researchPreview) return ["command not found: orcid.id"];
+        return [{ text: researcher.orcid, href: researcher.orcidUrl }];
 
       case "ssh uplink":
       case "contact":
@@ -336,7 +369,7 @@ const CommandDock = () => {
       const match = COMMANDS.find((c) => c.startsWith(partial));
       if (match) setInput(match);
     } else if (e.key === "Escape") {
-      setTerminalOpen(false);
+      closeTerminal();
     }
   };
 
@@ -407,6 +440,10 @@ const CommandDock = () => {
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="w-full max-w-2xl mb-3 pointer-events-auto"
+            role="region"
+            aria-label="Command terminal"
+            id="command-terminal"
+            onKeyDown={(e) => { if (e.key === "Escape") closeTerminal(); }}
           >
             <div
               className="bg-black/90 backdrop-blur-xl border border-green-500/30 rounded-lg shadow-2xl shadow-green-500/10 overflow-hidden font-mono text-sm"
@@ -416,7 +453,7 @@ const CommandDock = () => {
               <div className="flex items-center justify-between px-4 py-2 border-b border-white/10 bg-white/5">
                 <div className="flex items-center gap-2 group/lights">
                   <button
-                    onClick={(e) => { e.stopPropagation(); setTerminalOpen(false); }}
+                    onClick={(e) => { e.stopPropagation(); closeTerminal(); }}
                     className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-400 flex items-center justify-center text-black/60 text-[8px] font-bold leading-none transition-colors"
                     aria-label="Close terminal"
                   >
@@ -437,12 +474,12 @@ const CommandDock = () => {
                     <span className="opacity-0 group-hover/lights:opacity-100 transition-opacity">+</span>
                   </button>
                 </div>
-                <span className="text-[10px] text-neutral-500 tracking-widest">visitor@ricky-os: ~/secure_shell</span>
+                <span className="text-xs text-neutral-400 tracking-widest">visitor@ricky-os: ~/secure_shell</span>
                 <span className="w-9"></span>
               </div>
 
               {/* Output */}
-              <div ref={scrollRef} className={cn("overflow-y-auto px-4 py-3 space-y-2 transition-all duration-300", expanded ? "max-h-[60vh]" : "max-h-64")}>
+              <div ref={scrollRef} tabIndex={0} role="log" aria-label="Terminal output" aria-live="polite" className={cn("overflow-y-auto break-words px-4 py-3 space-y-2 transition-all duration-300", expanded ? "max-h-[60vh]" : "max-h-64")}>
                 {history.map((entry, i) => (
                   <div key={i}>
                     {entry.cmd !== null && (
@@ -455,15 +492,16 @@ const CommandDock = () => {
                       typeof line === "string" ? (
                         <div key={j} className="text-green-300/90 whitespace-pre-wrap pl-4 leading-relaxed">{line}</div>
                       ) : (
-                        <a
+                        <Link
                           key={j}
                           href={line.href}
-                          target={line.href.startsWith("mailto:") ? undefined : "_blank"}
+                          target={line.href.startsWith("https:") ? "_blank" : undefined}
+                          onClick={() => { if (line.href.startsWith("/")) setTerminalOpen(false); }}
                           rel="noopener noreferrer"
                           className="block text-green-400 underline decoration-green-500/40 hover:decoration-green-400 whitespace-pre-wrap pl-4 leading-relaxed"
                         >
                           {line.text}
-                        </a>
+                        </Link>
                       )
                     )}
                   </div>
@@ -482,7 +520,8 @@ const CommandDock = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  className="flex-1 bg-transparent outline-none text-green-300 placeholder-neutral-600 caret-green-400"
+                  aria-label="Terminal command"
+                  className="min-w-0 flex-1 bg-transparent outline-none text-green-300 placeholder-neutral-400 caret-green-400 focus-visible:ring-1 focus-visible:ring-green-400"
                   placeholder="type 'help' and press Enter"
                   spellCheck={false}
                   autoComplete="off"
@@ -495,16 +534,19 @@ const CommandDock = () => {
       </AnimatePresence>
 
       {/* Dock */}
-      <div className="bg-black/80 backdrop-blur-xl border border-white/10 rounded-xl px-4 md:px-6 py-3 shadow-2xl shadow-green-500/5 pointer-events-auto flex items-center gap-3 md:gap-8 max-w-full overflow-x-auto">
+      <div className="bg-black/80 backdrop-blur-xl border border-white/10 rounded-xl px-4 md:px-6 py-3 shadow-2xl shadow-green-500/5 pointer-events-auto flex items-center gap-3 md:gap-8 max-w-full overflow-hidden">
 
         {/* Terminal Toggle / Prompt */}
         <button
           onClick={() => setTerminalOpen((v) => !v)}
           className={cn(
-            "flex items-center gap-2 font-mono text-sm transition-colors rounded px-2 py-1",
+            "flex shrink-0 items-center gap-2 font-mono text-sm transition-colors rounded px-2 py-1 focus-visible:outline-2 focus-visible:outline-green-400",
             terminalOpen ? "text-green-400 bg-green-500/10" : "text-green-500 opacity-70 hover:opacity-100 hover:bg-white/5"
           )}
+          ref={terminalToggleRef}
           aria-label="Toggle terminal"
+          aria-expanded={terminalOpen}
+          aria-controls="command-terminal"
         >
           <FaTerminal className="text-xs" />
           <span className="hidden md:inline">visitor@ricky-os:~$</span>
@@ -512,14 +554,14 @@ const CommandDock = () => {
         </button>
 
         {/* Commands */}
-        <div className="flex items-center gap-2 md:gap-6">
+        <div className="flex min-w-0 items-center gap-2 overflow-x-auto md:gap-6">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNav(item)}
               className={cn(
-                "font-mono text-xs md:text-sm transition-all duration-300 px-3 py-1.5 rounded hover:bg-white/10 whitespace-nowrap",
-                activeSection === item.id
+                "font-mono text-xs md:text-sm transition-all duration-300 px-3 py-1.5 rounded hover:bg-white/10 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-green-400",
+                (item.id === "research" ? pathname.startsWith("/research") : activeSection === item.id)
                   ? "text-green-400 bg-green-500/10 border border-green-500/20 shadow-[0_0_10px_rgba(74,222,128,0.2)]"
                   : "text-neutral-400 hover:text-green-300"
               )}

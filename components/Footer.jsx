@@ -35,14 +35,14 @@ const YearProgressLine = () => {
 
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-1">
-      <span className="text-neutral-500 whitespace-nowrap">CYCLE_{new Date().getFullYear()}</span>
+      <span className="text-neutral-400 whitespace-nowrap">CYCLE_{new Date().getFullYear()}</span>
       <span aria-hidden="true" className="whitespace-nowrap">
         <span className={statusColor}>{"▮".repeat(filled)}</span>
         <span className="text-neutral-700">{"░".repeat(TOTAL_BLOCKS - filled)}</span>
       </span>
       <span className="whitespace-nowrap">
         <span className={`${statusColor} tabular-nums`}>{progress.toFixed(6)}%</span>
-        <span className="text-neutral-600"> :: </span>
+        <span className="text-neutral-400"> :: </span>
         <span className={statusColor}>{statusText}</span>
       </span>
     </span>
@@ -64,7 +64,7 @@ const Footer = () => {
 
         {/* $ uptime */}
         <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
-          <span className="text-neutral-500">
+          <span className="text-neutral-400">
             <span className="text-green-500 mr-2">$</span>uptime
           </span>
           <YearProgressLine />
@@ -72,9 +72,9 @@ const Footer = () => {
 
         {/* $ logout + uplinks */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-          <span className="text-neutral-500">
+          <span className="text-neutral-400">
             <span className="text-green-500 mr-2">$</span>logout
-            <span className="text-neutral-600"> — SYSTEM_ID: RICKY_ALVES · © {currentYear}</span>
+            <span className="text-neutral-400"> — SYSTEM_ID: RICKY_ALVES · © {currentYear}</span>
           </span>
 
           <nav aria-label="Social links" className="flex items-center gap-4">
@@ -84,7 +84,7 @@ const Footer = () => {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-500 hover:text-green-400 transition-colors tracking-widest"
+                className="text-neutral-400 hover:text-green-400 transition-colors tracking-widest"
               >
                 [{label}]
               </a>
@@ -93,20 +93,20 @@ const Footer = () => {
         </div>
 
         {/* credits */}
-        <div className="text-neutral-600">
+        <div className="text-neutral-400">
           rain glyphs: Matrix-Code font by{" "}
           <a
             href="https://github.com/Rezmason/matrix"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-neutral-500 hover:text-green-400 transition-colors"
+            className="text-neutral-400 underline underline-offset-4 hover:text-green-400 transition-colors"
           >
             Rezmason
           </a>{" "}
           (
           <a
             href="/fonts/Matrix-Code.LICENSE.txt"
-            className="text-neutral-500 hover:text-green-400 transition-colors"
+            className="text-neutral-400 underline underline-offset-4 hover:text-green-400 transition-colors"
           >
             MIT
           </a>
@@ -114,7 +114,7 @@ const Footer = () => {
         </div>
 
         {/* session end */}
-        <div className="text-neutral-600">
+        <div className="text-neutral-400">
           Connection to ricky-os closed.
           <span className="animate-pulse text-green-500 ml-1">_</span>
         </div>
