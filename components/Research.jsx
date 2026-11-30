@@ -46,7 +46,7 @@ export function ResearchCard({ headingLevel = 3 }) {
       <WindThumbnail />
       <div className="space-y-4">
         <Heading className="font-mono text-2xl font-semibold text-white">{hilbert16.title}</Heading>
-        <p className="leading-relaxed text-neutral-300">A formal proof, written in Lean, that a wind map drawn by quadratic formulas can have at least four limit cycles: closed paths that stand alone. Mathematicians write this as <span role="math" aria-label="H of two is greater than or equal to four" className="whitespace-nowrap font-semibold text-emerald-200">{hilbert16.claim}</span>.</p>
+        <p className="leading-relaxed text-neutral-300">A formal proof, written in Lean, that a planar vector field given by quadratic formulas (a &ldquo;wind map&rdquo;) can have at least four limit cycles: closed paths with no other closed path right next to them. Mathematicians write this as <span role="math" aria-label="H of two is greater than or equal to four" className="whitespace-nowrap font-semibold text-emerald-200">{hilbert16.claim}</span>.</p>
         <p className="leading-relaxed text-neutral-300">The result is not new. It has been known since {hilbert16.knownSince}. What this project adds is a proof a computer can check step by step.</p>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Fact label="DIRECTED_BY" value="Ricky Alves" />
