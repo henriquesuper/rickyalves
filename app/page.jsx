@@ -6,6 +6,8 @@ import About from '../components/About';
 import Skills from '../components/Skills';
 import Projects from '../components/Projects';
 import Contact from '../components/Contact';
+import Research from '../components/Research';
+import { researchPreview } from '../components/researchData';
 import PageTransition from './components/PageTransition';
 import { Spotlight } from '@/components/ui/Spotlight';
 import MatrixRain from '@/components/ui/MatrixRain';
@@ -40,6 +42,12 @@ export default function Home() {
             <section id="projects" className="py-14 md:py-20">
               <Projects />
             </section>
+
+            {researchPreview && (
+              <section id="research" className="scroll-mt-28 py-14 md:py-20">
+                <Research />
+              </section>
+            )}
 
             <section id="contact" className="pt-14 md:pt-20 pb-8">
               <Contact />

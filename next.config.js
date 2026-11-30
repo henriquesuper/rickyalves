@@ -3,6 +3,8 @@ const isDev = process.env.NODE_ENV === 'development';
 
 const nextConfig = {
   reactStrictMode: true,
+  // Keep the development badge from covering the mobile terminal toggle in this preview.
+  devIndicators: process.env.NEXT_PUBLIC_RESEARCH_PREVIEW === '1' ? false : undefined,
   // Enable the App Router
   // This is now the default in Next.js 13+ but adding for clarity
   experimental: {
