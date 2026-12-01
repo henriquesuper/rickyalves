@@ -264,7 +264,7 @@ const CommandDock = () => {
       case "ls ./research":
       case "ls research":
         if (!researchPreview) return ["command not found: research"];
-        return [{ text: "  hilbert16/  [private preview]", href: "/research/hilbert16" }];
+        return [{ text: "  hilbert16/", href: "/research/hilbert16" }];
       case "cd ./research/hilbert16":
         if (!researchPreview) return ["command not found: research"];
         setTerminalOpen(false);

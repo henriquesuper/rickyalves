@@ -3,6 +3,10 @@ const isDev = process.env.NODE_ENV === 'development';
 
 const nextConfig = {
   reactStrictMode: true,
+  // The Hilbert16 explainer is a standalone HTML file read by its route handler; keep it in the server bundle.
+  outputFileTracingIncludes: {
+    '/research/hilbert16': ['./app/research/hilbert16/folha.html'],
+  },
   // Keep the development badge from covering the mobile terminal toggle in this preview.
   devIndicators: process.env.NEXT_PUBLIC_RESEARCH_PREVIEW === '1' ? false : undefined,
   // Enable the App Router

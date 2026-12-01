@@ -1,11 +1,10 @@
 import { notFound } from 'next/navigation';
 import { researchPreview, researcher, hilbert16 } from '../../components/researchData';
-import { ResearchCard, PreviewNotice, OrcidLink } from '../../components/Research';
+import { ResearchCard, OrcidLink } from '../../components/Research';
 
 export const metadata = {
-  title: 'Research Lab (private preview)',
+  title: 'Research Lab',
   description: 'Independent research in formal verification and computational mathematics.',
-  robots: { index: false, follow: false },
   alternates: { canonical: '/research' },
 };
 
@@ -18,7 +17,6 @@ export default function ResearchPage() {
       <p className="text-lg leading-relaxed text-neutral-300">{researcher.name} · Independent researcher and software engineer. Exploring formal verification, dynamical systems and AI-assisted proof.</p>
       <OrcidLink />
     </header>
-    <PreviewNotice />
     <section aria-labelledby="projects-heading" className="space-y-4">
       <h2 id="projects-heading" className="font-mono text-2xl text-white">&gt; Active research</h2>
       <ResearchCard headingLevel={3} />

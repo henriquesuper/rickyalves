@@ -4,11 +4,6 @@ import { hilbert16, researcher } from './researchData';
 const linkStyle = 'inline-flex max-w-full items-center break-all rounded-md border border-emerald-500/40 px-4 py-2 font-mono text-sm text-emerald-300 transition-colors hover:bg-emerald-500/10 focus-visible:outline-2 focus-visible:outline-emerald-300';
 const primaryLinkStyle = 'inline-flex max-w-full items-center break-all rounded-md border border-emerald-300 bg-emerald-300 px-4 py-2 font-mono text-sm font-semibold text-black transition-colors hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
 
-// Shown only while the section is behind researchPreview. Remove it at release.
-export function PreviewNotice() {
-  return <p className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 font-mono text-sm leading-relaxed text-amber-200">PRIVATE PREVIEW · This section is not public yet. Not for publication.</p>;
-}
-
 // Still frame of the explainer's teaching example: two trails closing in on one circle.
 // It is not a picture of the four cycles in the proof.
 export function WindThumbnail() {
@@ -74,7 +69,6 @@ export default function Research() {
       <div><h2 className="font-mono text-2xl font-semibold text-white md:text-4xl">&gt; Research Lab</h2><p className="mt-2 text-neutral-300">Mathematics, formal verification and AI-assisted proof.</p></div>
       <Link className={linkStyle} href="/research">&gt; ls ./research</Link>
     </div>
-    <PreviewNotice />
     <ResearchCard />
     <OrcidLink />
   </div>;

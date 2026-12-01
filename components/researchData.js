@@ -1,6 +1,5 @@
-// PRIVATE DRAFT. Do not commit to a public repository before release approval.
-export const researchPreview = process.env.NODE_ENV === 'development' &&
-  process.env.NEXT_PUBLIC_RESEARCH_PREVIEW === '1';
+// The Research Lab is public. The flag stays so the whole section can be switched off in one place.
+export const researchPreview = true;
 
 export const researcher = {
   name: 'Ricky Alves',
