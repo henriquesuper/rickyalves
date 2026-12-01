@@ -16,9 +16,9 @@ const MODE_LABELS = {
 };
 
 const MODE_NOTES = {
-  uplink: "operator online — expect a fast reply.",
-  sabbath: "sabbath in progress — replies resume after sundown.",
-  async: "async hours — reply lands on the next uplink window.",
+  uplink: "operator online, expect a fast reply.",
+  sabbath: "sabbath in progress, replies resume after sundown.",
+  async: "async hours: reply lands on the next uplink window.",
 };
 
 const COMMANDS = [
@@ -197,10 +197,10 @@ const CommandDock = () => {
         const lines = [
           "DECRYPTING... ACCESS GRANTED.",
           "You actually explored. That's the whole point of this site.",
-          { text: "Mention \"ricky-os\" in your message — it gets priority routing.", href: "mailto:hello@rickyalves.com?subject=ricky-os" },
+          { text: "Mention \"ricky-os\" in your message: it gets priority routing.", href: "mailto:hello@rickyalves.com?subject=ricky-os" },
         ];
         if (getLAStatus().mode === "sabbath") {
-          lines.push("(sabbath in progress — your message is safe; the reply comes after sundown.)");
+          lines.push("(sabbath in progress: your message is safe; the reply comes after sundown.)");
         }
         return lines;
       }
@@ -208,7 +208,7 @@ const CommandDock = () => {
       case "ping":
         return [
           "PING rickyalves.com (34.0522°N, 118.2437°W): time=12ms",
-          "PONG — uplink healthy.",
+          "PONG: uplink healthy.",
         ];
 
       case "pwd":
@@ -230,7 +230,7 @@ const CommandDock = () => {
         return [
           "visitor",
           "...but the interesting one is the sysadmin:",
-          "RICKY ALVES — The Digital Alchemist. Full-stack engineer in Los Angeles, building web & mobile apps.",
+          "RICKY ALVES. Build it. Then check it. Engineer in Los Angeles, building software and products and directing AI agents on hard problems.",
         ];
 
       case "cd ./bio":
@@ -413,7 +413,7 @@ const CommandDock = () => {
         if (prev.length > 0) return prev;
         const greeting = ["RICKY_OS v2.0 :: unauthorized access detected... just kidding, welcome."];
         if (getLAStatus().mode === "sabbath") {
-          greeting.push(":: system observing sabbath — everything still works, replies resume after sundown ::");
+          greeting.push(":: system observing sabbath (everything still works, replies resume after sundown) ::");
         }
         greeting.push("type 'help' to see available protocols");
         return [{ cmd: null, lines: greeting }];

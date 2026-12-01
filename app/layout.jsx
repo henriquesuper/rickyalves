@@ -11,7 +11,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteDescription =
-  'Ricky Alves is a full-stack software engineer based in Los Angeles, building web and mobile apps with React, Next.js, Node, Swift, and Flutter. Explore his projects and get in touch.';
+  'Ricky Alves is an engineer in Los Angeles. He builds software and products, and directs AI agents on hard problems, from iOS and Android apps to a computer-checked proof in mathematics.';
 
 export const metadata = {
   metadataBase: new URL('https://www.rickyalves.com'),
@@ -23,7 +23,7 @@ export const metadata = {
   keywords: [
     'Ricky Alves',
     'software engineer',
-    'full-stack developer',
+    'software engineer',
     'Los Angeles',
     'React',
     'Next.js',
@@ -46,16 +46,16 @@ export const metadata = {
     icon: '/images/favicon.ico',
   },
   openGraph: {
-    title: 'Ricky Alves — Software Engineer in Los Angeles',
+    title: 'Ricky Alves, Engineer',
     description: siteDescription,
     url: 'https://www.rickyalves.com',
-    siteName: "Ricky's Code Chronicles",
+    siteName: "Ricky Alves",
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ricky Alves — Software Engineer in Los Angeles',
+    title: 'Ricky Alves, Engineer',
     description: siteDescription,
     creator: '@henriquesuper',
   },

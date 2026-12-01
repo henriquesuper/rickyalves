@@ -74,7 +74,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <span className="text-neutral-400">
             <span className="text-green-500 mr-2">$</span>logout
-            <span className="text-neutral-400"> — SYSTEM_ID: RICKY_ALVES · © {currentYear}</span>
+            <span className="text-neutral-400"> :: SYSTEM_ID: RICKY_ALVES · © {currentYear}</span>
           </span>
 
           <nav aria-label="Social links" className="flex items-center gap-4">

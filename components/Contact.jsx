@@ -62,7 +62,7 @@ const Contact = () => {
           {isSabbath && (
             <div className="mt-4 flex items-center gap-2 text-xs font-mono text-violet-400/90">
               <span className="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-              SABBATH_MODE :: messages received — replies resume after sundown
+              SABBATH_MODE :: messages received, replies resume after sundown
             </div>
           )}
 

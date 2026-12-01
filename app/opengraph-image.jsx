@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Ricky Alves — Software Engineer in Los Angeles';
+export const alt = 'Ricky Alves, Engineer';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -106,7 +106,7 @@ export default async function Image() {
                 marginTop: 14,
               }}
             >
-              {'> The Digital Alchemist'}
+              {'> Build it. Then check it.'}
             </div>
             <div
               style={{
@@ -116,7 +116,7 @@ export default async function Image() {
                 marginTop: 34,
               }}
             >
-              Full-stack software engineer · Based in Los Angeles
+              Engineer · Based in Los Angeles
             </div>
             <div
               style={{

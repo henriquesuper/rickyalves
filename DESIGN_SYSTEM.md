@@ -1,4 +1,4 @@
-# 🟢 The Digital Alchemist: Design System & Theme Bible
+# 🟢 Build it. Then check it: Design System & Theme Bible
 
 **Version:** 1.1.0  
 **System:** RICKY_ALVES_OS  
@@ -36,13 +36,13 @@ The aesthetic is **"High-Fidelity Cyberpunk"**. It blends the raw, terminal-base
 
 ### 2. Hero: "The Matrix"
 *   **Background:** Full-screen canvas Matrix rain (`MatrixRain.jsx`) behind everything; drops land and bounce on the footer.
-*   **Avatar:** `CyberGlitchImage` — grayscale with a phosphor tint at rest, signal corruption on hover.
-*   **Text:** `RICKY ALVES_` typewriter, `> The Digital Alchemist`, then three numbered lines (`01`/`02`/`03`) in a fixed-width number gutter: role, platforms, stack.
+*   **Avatar:** `CyberGlitchImage`: grayscale with a phosphor tint at rest, signal corruption on hover.
+*   **Text:** `RICKY ALVES_` typewriter, `> Build it. Then check it.`, then four numbered lines (`01` to `04`) in a fixed-width number gutter: role, what he builds, range of work, stack.
 *   **Actions:** primary `> ssh uplink` (solid green → contact) and secondary `> ls ./work` (outline → projects), then a row of social icons.
 
 ### 3. About: "Identity Log"
 *   **Container:** `TerminalWindow` with `$ whoami`, `$ cat focus.txt`, `$ cat offline.txt` blocks. Emphasis is white, not rainbow syntax colors.
-*   **Stats:** three modules with real data only — `GEO_LOCK` (LA), `LOCALE` (EN · PT-BR), `CURRENT_STATE` (live, from `getLAStatus()`).
+*   **Stats:** three modules with real data only: `GEO_LOCK` (LA), `LOCALE` (EN · PT-BR), `CURRENT_STATE` (live, from `getLAStatus()`).
 
 ### 4. Skills: "Neural Extensions"
 *   **Design:** a static `cat skills.json` terminal window, grouped (`mobile`, `web`, `backend`, `also`). Arrays wrap between items with a hanging indent.
@@ -64,7 +64,7 @@ The aesthetic is **"High-Fidelity Cyberpunk"**. It blends the raw, terminal-base
 
 1.  **Real data over fake HUD:** the theme is the costume, not the content. Prefer live, true readouts (LA clock, Sabbath mode, year progress, actual projects) over decorative fakes like simulated latency, "AES-256" or clearance levels.
 2.  **One title pattern:** section headings are `> Name` in mono, white-to-neutral gradient, `text-2xl md:text-4xl` so they fit one line on phones.
-3.  **Hover Everything:** the system should feel reactive — borders glow, text scrambles, images glitch.
+3.  **Hover Everything:** the system should feel reactive: borders glow, text scrambles, images glitch.
 4.  **Deterministic Chaos:** use `Math.random()` sparingly to avoid hydration errors.
 5.  **Performance:** animations (Matrix rain, glitch) must run on canvas or CSS transforms at 60fps; respect `prefers-reduced-motion`.
 

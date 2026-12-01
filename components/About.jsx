@@ -49,7 +49,7 @@ const About = () => {
                   <Prompt cmd="whoami" />
                   <p>
                     Brazilian-born software engineer in Los Angeles. I build products
-                    end to end — <span className="text-white">the mobile app, the web app,
+                    end to end: <span className="text-white">the mobile app, the web app,
                     and the backend</span> that ties them together.
                   </p>
                 </div>

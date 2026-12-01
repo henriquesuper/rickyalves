@@ -36,7 +36,7 @@ const Hero = () => {
         <div className="text-left md:col-span-2 relative z-10">
           <ScrollAnimation direction="right" delay={0.2}>
             <h1 className="text-5xl md:text-7xl font-bold pb-4 font-mono tracking-tighter min-h-20">
-              <span className="sr-only">Ricky Alves — full-stack engineer in Los Angeles building web and mobile apps</span>
+              <span className="sr-only">Ricky Alves, engineer in Los Angeles. I build software and products, and direct AI agents on hard problems.</span>
               <span aria-hidden="true">
                 <HumanTypewriter
                   text="RICKY ALVES"
@@ -87,7 +87,7 @@ const Hero = () => {
               >
                 <span aria-hidden="true">&gt;</span>
                 ssh uplink
-                <span className="sr-only">— get in touch</span>
+                <span className="sr-only">, get in touch</span>
               </a>
               <a
                 href="#projects"
@@ -95,7 +95,7 @@ const Hero = () => {
               >
                 <span aria-hidden="true" className="text-green-500">&gt;</span>
                 ls ./work
-                <span className="sr-only">— see projects</span>
+                <span className="sr-only">, see projects</span>
               </a>
 
               <nav aria-label="Social links" className="flex items-center gap-1 sm:ml-3">

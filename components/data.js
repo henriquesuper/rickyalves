@@ -25,7 +25,7 @@ export const projectData = [
       id: 2,
       slug: 'ricky-os',
       title: 'RICKY_OS',
-      tagline: 'This site — a portfolio you can type into.',
+      tagline: 'This site: a portfolio you can type into.',
       description:
         'A terminal-themed portfolio where the command dock is a real shell: navigation, easter eggs and live system status all run through it. The availability badge follows Los Angeles time and switches to Sabbath mode from Friday to Saturday sundown.',
       highlights: [
