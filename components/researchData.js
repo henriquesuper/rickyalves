@@ -23,7 +23,10 @@ export const hilbert16 = researchPreview ? {
   repoUrl: 'https://github.com/henriquesuper/hilbert16-lean',
   releaseUrl: 'https://github.com/henriquesuper/hilbert16-lean/tree/v1.0.0',
   contributionsUrl: 'https://github.com/henriquesuper/hilbert16-lean/blob/v1.0.0/AI_CONTRIBUTIONS.md',
-  doi: null,
+  // Zenodo, published 2026-11-30. `doi` is the version DOI (the one to cite); `conceptDoi` covers all versions.
+  doi: '10.5281/zenodo.24703213',
+  doiUrl: 'https://doi.org/10.5281/zenodo.24703213',
+  conceptDoi: '10.5281/zenodo.24703212',
   cycles: [
     { number: 1, bracket: '[0.0034525, 0.0034545]', theorem: 'H16Num.yzC1_bracketCert' },
     { number: 2, bracket: '[0.0058762, 0.0058782]', theorem: 'H16Num.yzC2_bracketCert' },

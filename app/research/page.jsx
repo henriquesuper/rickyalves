@@ -25,7 +25,7 @@ export default function ResearchPage() {
     </section>
     <section aria-labelledby="publications-heading" className="space-y-3 border-t border-white/10 pt-8">
       <h2 id="publications-heading" className="font-mono text-2xl text-white">&gt; Publications</h2>
-      <p className="leading-relaxed text-neutral-300">Formal artifact: <a className="text-emerald-300 underline underline-offset-4" href={hilbert16.releaseUrl}>hilbert16-lean {hilbert16.release}</a>, released before the paper, which will follow. DOI pending.</p>
+      <p className="leading-relaxed text-neutral-300">Formal artifact: <a className="text-emerald-300 underline underline-offset-4" href={hilbert16.releaseUrl}>hilbert16-lean {hilbert16.release}</a>, released before the paper, which will follow. DOI: <a className="text-emerald-300 underline underline-offset-4 break-all" href={hilbert16.doiUrl}>{hilbert16.doi}</a>.</p>
     </section>
     <p className="text-sm text-neutral-300">Research contact: <a className="text-emerald-300 underline" href={`mailto:${researcher.email}`}>{researcher.email}</a></p>
   </main>;
