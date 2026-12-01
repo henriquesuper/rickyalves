@@ -44,25 +44,29 @@ const Hero = () => {
                 />
                 <br />
                 <span className="text-2xl md:text-4xl font-normal text-green-400 font-mono mt-2 block tracking-normal">
-                  <HackerText text="> The Digital Alchemist" />
+                  <HackerText text="> Build it. Then check it." />
                 </span>
               </span>
             </h1>
           </ScrollAnimation>
 
           <ScrollAnimation direction="up" delay={0.4}>
-            {/* Fixed-width number gutter keeps the three lines aligned despite their different sizes */}
+            {/* Fixed-width number gutter keeps the four lines aligned despite their different sizes */}
             <div className="mt-4 max-w-xl font-mono space-y-2">
               <p className="flex items-baseline text-lg md:text-xl text-neutral-100 leading-snug">
                 <span className="w-8 shrink-0 text-sm text-green-500/50" aria-hidden="true">01</span>
-                <span>Full-stack engineer based in Los Angeles.</span>
+                <span>Engineer based in Los Angeles.</span>
               </p>
               <p className="flex items-baseline text-base md:text-lg text-neutral-300 leading-snug">
                 <span className="w-8 shrink-0 text-sm text-green-500/50" aria-hidden="true">02</span>
-                <span>Building web &amp; mobile apps — iOS and Android.</span>
+                <span>I build software and products, and direct AI agents on hard problems.</span>
+              </p>
+              <p className="flex items-baseline text-base md:text-lg text-neutral-300 leading-snug">
+                <span className="w-8 shrink-0 text-sm text-green-500/50" aria-hidden="true">03</span>
+                <span>From iOS and Android apps to a computer-checked proof in mathematics.</span>
               </p>
               <p className="flex items-baseline text-sm md:text-base text-neutral-400">
-                <span className="w-8 shrink-0 text-sm text-green-500/50" aria-hidden="true">03</span>
+                <span className="w-8 shrink-0 text-sm text-green-500/50" aria-hidden="true">04</span>
                 <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   {STACK.map((tech, i) => (
                     <React.Fragment key={tech}>

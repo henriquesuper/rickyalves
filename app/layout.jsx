@@ -16,7 +16,7 @@ const siteDescription =
 export const metadata = {
   metadataBase: new URL('https://www.rickyalves.com'),
   title: {
-    default: 'Ricky Alves — Software Engineer in Los Angeles',
+    default: 'Ricky Alves, Engineer',
     template: '%s | Ricky Alves',
   },
   description: siteDescription,
