@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { hilbert16, researcher } from './researchData';
+import { RainLink } from './ui/RainNav';
 
 const linkStyle = 'inline-flex max-w-full items-center break-all rounded-md border border-emerald-500/40 px-4 py-2 font-mono text-sm text-emerald-300 transition-colors hover:bg-emerald-500/10 focus-visible:outline-2 focus-visible:outline-emerald-300';
 const primaryLinkStyle = 'inline-flex max-w-full items-center break-all rounded-md border border-emerald-300 bg-emerald-300 px-4 py-2 font-mono text-sm font-semibold text-black transition-colors hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
@@ -51,7 +52,7 @@ export function ResearchCard({ headingLevel = 3 }) {
         <p className="text-sm leading-relaxed text-neutral-400">Specialists still need to review the definitions and the final statements. This is not a solution of Hilbert&rsquo;s 16th problem.</p>
         <div className="flex flex-wrap gap-2">{hilbert16.tags.map(tag => <span key={tag} className="rounded border border-white/10 px-2 py-1 font-mono text-xs text-neutral-300">{tag}</span>)}</div>
         <div className="flex flex-wrap gap-3">
-          <Link className={primaryLinkStyle} href={hilbert16.explainerPath}>&gt; ./open_explainer</Link>
+          <RainLink className={primaryLinkStyle} href={hilbert16.explainerPath}>&gt; ./open_explainer</RainLink>
           <a className={linkStyle} href={hilbert16.releaseUrl} target="_blank" rel="noopener noreferrer">&gt; ./view_proof<span className="sr-only"> on GitHub, opens in a new tab</span></a>
         </div>
       </div>

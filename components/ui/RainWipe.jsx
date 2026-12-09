@@ -1,6 +1,6 @@
 "use client";
 import React, { useLayoutEffect, useRef } from "react";
-import { CHARS, FONT_FAMILY } from "./MatrixRain";
+import { CHARS, FONT_FAMILY, HEAD_COLOR, HEAD_GLOW, NEAR_HEAD_COLOR } from "./MatrixRain";
 
 const CELL = 20;
 const TRAIL = 6;
@@ -8,7 +8,8 @@ const TRAIL = 6;
 // Full-screen transition made of falling code. "in" lets each column's
 // raindrop paint the screen black behind it; "out" starts black and the
 // drops wash it away, revealing the page underneath.
-const RainWipe = ({ direction, onDone }) => {
+// `speed` multiplies how fast the drops fall (1 = the wake-up pace).
+const RainWipe = ({ direction, onDone, speed = 1 }) => {
   const canvasRef = useRef(null);
   const onDoneRef = useRef(onDone);
   useLayoutEffect(() => {
@@ -31,7 +32,7 @@ const RainWipe = ({ direction, onDone }) => {
     const columns = Array.from({ length: Math.ceil(width / CELL) }, () => ({
       y: -Math.random() * height * 0.5,
       // px per frame: roughly 0.8-1.2s for a drop to cross the screen
-      speed: height / (covering ? 50 + Math.random() * 25 : 40 + Math.random() * 20),
+      speed: (height / (covering ? 50 + Math.random() * 25 : 40 + Math.random() * 20)) * speed,
     }));
 
     if (!covering) {
@@ -63,12 +64,18 @@ const RainWipe = ({ direction, onDone }) => {
 
         // Fading green trail behind a bright head
         const headRow = Math.floor(c.y / CELL);
-        for (let k = TRAIL; k >= 1; k--) {
+        for (let k = TRAIL; k >= 2; k--) {
           ctx.fillStyle = `rgba(0, 255, 70, ${(1 - k / (TRAIL + 1)) * 0.85})`;
           ctx.fillText(glyphAt(i, headRow - k), x + CELL / 2, c.y - k * CELL);
         }
-        ctx.fillStyle = "rgba(220, 255, 225, 1)";
+        // Same hot head as the background rain: pale glyph, then a white one with bloom
+        ctx.fillStyle = NEAR_HEAD_COLOR;
+        ctx.fillText(glyphAt(i, headRow - 1), x + CELL / 2, c.y - CELL);
+        ctx.shadowColor = HEAD_GLOW;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = HEAD_COLOR;
         ctx.fillText(glyphAt(i, headRow), x + CELL / 2, c.y);
+        ctx.shadowBlur = 0;
       });
 
       if (done) {
@@ -80,7 +87,7 @@ const RainWipe = ({ direction, onDone }) => {
     raf = requestAnimationFrame(frame);
 
     return () => cancelAnimationFrame(raf);
-  }, [direction]);
+  }, [direction, speed]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 pointer-events-none" />;
 };

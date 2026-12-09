@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-black font-mono">
+    <div data-route-loading className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-black font-mono">
       
       {/* Loader Container */}
       <div className="relative h-32 w-32">

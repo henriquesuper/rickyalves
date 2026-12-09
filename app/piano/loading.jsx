@@ -1,7 +1,7 @@
 // Shown while the piano route loads. Same dark terminal language as the page itself.
 export default function PianoLoading() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-black px-4 font-mono">
+    <div data-route-loading className="flex min-h-screen flex-col items-center justify-center gap-8 bg-black px-4 font-mono">
       <div className="text-sm font-bold tracking-[0.2em] text-green-500 md:text-base">
         LOADING_AUDIO_SUBROUTINE
       </div>

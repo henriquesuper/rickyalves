@@ -8,7 +8,16 @@ export const FONT_FAMILY = 'Matrix-Code';
 const FONT_URL = '/fonts/Matrix-Code.ttf';
 export const CHARS ='モエヤキオカ7ケサスz152ヨタワ4ネヌナ98ヒ0ホア3ウセ¦:"꞊ミラリ╌ツテニハソ▪ー<>0|+*コシマムメ';
 const GREEN = '0, 255, 70';
-const HEAD_COLOR = 'rgba(220, 255, 225, 1)';
+// As in the film, the glyph leading each drop is white-hot and the one right
+// behind it is still pale; only after that does the trail settle into green.
+export const HEAD_COLOR = '#fff';
+export const HEAD_GLOW = 'rgba(190, 255, 205, 1)';
+export const NEAR_HEAD_COLOR = 'rgba(175, 255, 195, 1)';
+// The canvas sits at 50% opacity so the heads can get that bright. The green
+// trail is drawn at this fraction of full strength, which keeps it as quiet
+// as it has always been (it used to be full strength on a 20% canvas).
+const TRAIL_ALPHA = 0.35;
+const NEAR_HEAD_ALPHA = 0.7;
 const FADE = 0.05;
 
 const randomChar = () => CHARS.charAt(Math.floor(Math.random() * CHARS.length));
@@ -19,6 +28,7 @@ const createColumn = (startRow) => ({
   y: startRow,
   row: Math.floor(startRow),
   char: null,
+  prevChar: null,
   speed: randomSpeed(),
 });
 
@@ -63,7 +73,7 @@ const MatrixRain = () => {
       ctx.fillRect(col * CELL, row * CELL - CELL + 5, CELL, CELL);
     };
 
-    const trailColor = () => `rgba(${GREEN}, ${0.75 + Math.random() * 0.25})`;
+    const trailColor = () => `rgba(${GREEN}, ${TRAIL_ALPHA * (0.8 + Math.random() * 0.2)})`;
 
     // The footer is the rain's "floor": drops landing on its top edge
     // bounce as short-lived particles instead of falling through.
@@ -88,16 +98,24 @@ const MatrixRain = () => {
       c.y = startRow;
       c.row = Math.floor(startRow);
       c.char = null;
+      c.prevChar = null;
       c.speed = randomSpeed();
     };
 
     // Moves a column's head down one row, restarting it at the floor or offscreen
     const advanceRow = (c, i, floorY) => {
-      // The old head becomes part of the green trail
+      // The old head cools in two steps: pale for one row, then green trail
+      if (c.prevChar && c.row > 1) {
+        clearCell(i, c.row - 1);
+        drawGlyph(c.prevChar, i * CELL, (c.row - 1) * CELL, trailColor());
+      }
       if (c.char && c.row > 0) {
         clearCell(i, c.row);
-        drawGlyph(c.char, i * CELL, c.row * CELL, trailColor());
+        ctx.globalAlpha = NEAR_HEAD_ALPHA;
+        drawGlyph(c.char, i * CELL, c.row * CELL, NEAR_HEAD_COLOR);
+        ctx.globalAlpha = 1;
       }
+      c.prevChar = c.char;
 
       c.row++;
       const y = c.row * CELL;
@@ -122,13 +140,16 @@ const MatrixRain = () => {
       if (y > height) {
         if (Math.random() > 0.975) resetColumn(c, 0);
         c.char = null;
+        c.prevChar = null;
         return;
       }
 
       c.char = randomChar();
       if (c.row > 0) {
-        ctx.shadowColor = `rgba(${GREEN}, 0.9)`;
-        ctx.shadowBlur = 8;
+        // Drawn twice so the glow builds up into a bloom around the head
+        ctx.shadowColor = HEAD_GLOW;
+        ctx.shadowBlur = 12;
+        drawGlyph(c.char, i * CELL, y, HEAD_COLOR);
         drawGlyph(c.char, i * CELL, y, HEAD_COLOR);
         ctx.shadowBlur = 0;
       }
@@ -154,8 +175,8 @@ const MatrixRain = () => {
         if (row < 1 || row * CELL > height) continue;
 
         // Match the brightness the fade has left at that distance from the head
-        const alpha = Math.pow(1 - FADE, dist / c.speed);
-        if (alpha < 0.08) continue;
+        const alpha = TRAIL_ALPHA * Math.pow(1 - FADE, dist / c.speed);
+        if (alpha < 0.03) continue;
 
         clearCell(i, row);
         drawGlyph(randomChar(), i * CELL, row * CELL, `rgba(${GREEN}, ${alpha})`);
@@ -179,7 +200,7 @@ const MatrixRain = () => {
           if (b.life <= 0 || b.bounces > 2 || floorY === Infinity) return false;
 
           // Brighter than the rain: impacts should read as "hitting ground"
-          drawGlyph(b.char, b.x, b.y, `rgba(134, 255, 160, ${b.life})`);
+          drawGlyph(b.char, b.x, b.y, `rgba(134, 255, 160, ${b.life * 0.5})`);
           return true;
         });
       }
@@ -223,7 +244,7 @@ const MatrixRain = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 z-0 opacity-20 pointer-events-none"
+      className="absolute inset-0 z-0 opacity-50 pointer-events-none"
       style={{ mixBlendMode: 'screen' }}
     />
   );

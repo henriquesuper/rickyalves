@@ -693,9 +693,17 @@ html {
 [data-shell="dock"] { view-transition-name: shell-dock; }
 [data-shell="cursor"] { view-transition-name: shell-cursor; }
 
+/* Leaving for the explainer under code rain (see RainNav): the shell joins the
+   page snapshot, so it stays hidden behind the black instead of sitting above it */
+html[data-rain] [data-shell] { view-transition-name: none; }
+
+/* The rain cover is its own top layer, so nothing shows through it mid-navigation */
+.rain-nav { view-transition-name: rain-nav; }
+
 ::view-transition-old(shell-header),
 ::view-transition-old(shell-dock),
 ::view-transition-old(shell-cursor),
+::view-transition-old(rain-nav),
 ::view-transition-old(scan-beam) {
   display: none;
 }
@@ -703,6 +711,7 @@ html {
 ::view-transition-new(shell-header),
 ::view-transition-new(shell-dock),
 ::view-transition-new(shell-cursor),
+::view-transition-new(rain-nav),
 ::view-transition-new(scan-beam) {
   animation: none;
 }

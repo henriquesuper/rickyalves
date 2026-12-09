@@ -8,6 +8,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { getLAStatus } from "@/lib/la-status";
 import { projectData, skillsData } from "../data";
 import { researchPreview, researchStatus, researcher } from "../researchData";
+import { isRainRoute, rainNavigate } from "../ui/RainNav";
+
+// A typed command that changes page lets its output be read first
+const OUTPUT_HOLD_MS = 450;
 
 const MODE_LABELS = {
   uplink: "UPLINK_OPEN",
@@ -69,9 +73,23 @@ const CommandDock = () => {
     { id: "piano", cmd: "run ./piano.exe", type: "link", path: "/piano" },
   ];
 
-  const scrollToSection = useCallback((id) => {
+  // Changes page, after `delay` ms. Rain doors close the terminal and go through the rain.
+  const go = useCallback((path, delay = 0) => {
+    const run = () => {
+      if (isRainRoute(path)) {
+        setTerminalOpen(false);
+        rainNavigate(path);
+      } else {
+        router.push(path);
+      }
+    };
+    if (delay) setTimeout(run, delay);
+    else run();
+  }, [router]);
+
+  const scrollToSection = useCallback((id, delay = 0) => {
     if (pathname !== "/") {
-      router.push(`/#${id}`);
+      go(`/#${id}`, delay);
       return;
     }
     const element = document.getElementById(id);
@@ -79,11 +97,11 @@ const CommandDock = () => {
       element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       setActiveSection(id);
     }
-  }, [pathname, router]);
+  }, [pathname, go]);
 
   const handleNav = (item) => {
     if (item.type === "link") {
-      router.push(item.path);
+      go(item.path);
       return;
     }
     scrollToSection(item.id);
@@ -236,12 +254,12 @@ const CommandDock = () => {
       case "cd ./bio":
       case "cd bio":
       case "about":
-        scrollToSection("about");
+        scrollToSection("about", OUTPUT_HOLD_MS);
         return ["Navigating to ~/identity ..."];
 
       case "cat skills.json":
       case "skills":
-        scrollToSection("skills");
+        scrollToSection("skills", OUTPUT_HOLD_MS);
         return [
           "{",
           ...Object.entries(skillsData).map(
@@ -255,7 +273,7 @@ const CommandDock = () => {
       case "ls work":
       case "ls":
       case "projects":
-        scrollToSection("projects");
+        scrollToSection("projects", OUTPUT_HOLD_MS);
         return [
           `total ${projectData.length} constructs deployed:`,
           ...projectData.map((p) => ({ text: `  ${p.slug.padEnd(14)} ${p.tagline}`, href: p.links.live || p.links.source })),
@@ -267,8 +285,7 @@ const CommandDock = () => {
         return [{ text: "  hilbert16/", href: "/research/hilbert16" }];
       case "cd ./research/hilbert16":
         if (!researchPreview) return ["command not found: research"];
-        setTerminalOpen(false);
-        router.push("/research/hilbert16");
+        go("/research/hilbert16", OUTPUT_HOLD_MS);
         return ["Opening research directory..."];
       case "cat ./research/hilbert16/status.json":
         if (!researchPreview) return ["command not found: research"];
@@ -279,7 +296,7 @@ const CommandDock = () => {
 
       case "ssh uplink":
       case "contact":
-        scrollToSection("contact");
+        scrollToSection("contact", OUTPUT_HOLD_MS);
         return [
           "Establishing encrypted tunnel... OK",
           { text: "  hello@rickyalves.com  [click to transmit]", href: "mailto:hello@rickyalves.com" },
@@ -289,7 +306,7 @@ const CommandDock = () => {
       case "run ./piano.exe":
       case "run piano.exe":
       case "piano":
-        router.push("/piano");
+        go("/piano", OUTPUT_HOLD_MS);
         return ["Loading audio subroutine... stand by."];
 
       case "sudo hire_ricky":
@@ -496,7 +513,14 @@ const CommandDock = () => {
                           key={j}
                           href={line.href}
                           target={line.href.startsWith("https:") ? "_blank" : undefined}
-                          onClick={() => { if (line.href.startsWith("/")) setTerminalOpen(false); }}
+                          onClick={(e) => {
+                            if (isRainRoute(line.href)) {
+                              e.preventDefault();
+                              go(line.href);
+                            } else if (line.href.startsWith("/")) {
+                              setTerminalOpen(false);
+                            }
+                          }}
                           rel="noopener noreferrer"
                           className="block text-green-400 underline decoration-green-500/40 hover:decoration-green-400 whitespace-pre-wrap pl-4 leading-relaxed"
                         >
