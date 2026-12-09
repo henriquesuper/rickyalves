@@ -24,9 +24,35 @@ const STATUS_STYLES = {
   },
 };
 
+const TYPE_MS = 35;
+const MAX_PATH_CHARS = 24;
+
+// The route as a working directory: "/research" reads as RESEARCH after "~/RICKY_ALVES/".
+const pathLabel = (pathname) =>
+  (pathname || "/").replace(/^\/+|\/+$/g, "").toUpperCase().slice(0, MAX_PATH_CHARS);
+
+// Retypes the label whenever it changes, like a `cd`: backspace down to
+// what the old and new paths share, then type the rest.
+const useTypedPath = (target) => {
+  const [typed, setTyped] = useState(target);
+
+  useEffect(() => {
+    if (typed === target) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => {
+      if (reduced) setTyped(target);
+      else setTyped(target.startsWith(typed) ? target.slice(0, typed.length + 1) : typed.slice(0, -1));
+    }, reduced ? 0 : TYPE_MS);
+    return () => clearTimeout(timer);
+  }, [typed, target]);
+
+  return { typed, typing: typed !== target };
+};
+
 const SystemHeader = () => {
   const [laStatus, setLaStatus] = useState(null);
   const pathname = usePathname();
+  const { typed, typing } = useTypedPath(pathLabel(pathname));
 
   useEffect(() => {
     const update = () => setLaStatus(getLAStatus());
@@ -60,6 +86,13 @@ const SystemHeader = () => {
         <span className="hidden md:inline-block">
           <HackerText text="RICKY_ALVES" />
         </span>
+        {(typed || typing) && (
+          <span className="flex items-center text-green-400">
+            <span className="hidden md:inline text-white/40">/</span>
+            {typed}
+            {typing && <span className="ml-0.5 inline-block h-3.5 w-1.5 bg-green-400" />}
+          </span>
+        )}
       </Link>
 
       {/* Availability Status / Los Angeles Clock */}

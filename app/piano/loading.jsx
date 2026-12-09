@@ -1,23 +1,23 @@
+// Shown while the piano route loads. Same dark terminal language as the page itself.
 export default function PianoLoading() {
   return (
-    <div className="flex flex-col items-center p-4 min-h-screen">
-      <h1 className="text-3xl font-bold mb-8">Virtual Piano</h1>
-      
-      <div className="relative w-full max-w-[800px] h-[180px] bg-gray-100 animate-pulse rounded-md mb-8">
-        {/* Piano loading placeholder */}
+    <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-black px-4 font-mono">
+      <div className="text-sm font-bold tracking-[0.2em] text-green-500 md:text-base">
+        LOADING_AUDIO_SUBROUTINE
       </div>
-      
-      <div className="w-3/4 max-w-md h-8 bg-gray-200 animate-pulse rounded-md mb-4"></div>
-      <div className="w-1/2 max-w-xs h-6 bg-gray-200 animate-pulse rounded-md mb-8"></div>
-      
-      <div className="w-32 h-10 bg-gray-200 animate-pulse rounded-md mb-8"></div>
-      
-      <div className="w-3/4 max-w-md h-8 bg-gray-200 animate-pulse rounded-md mb-4"></div>
-      <div className="grid grid-cols-2 gap-2 w-full max-w-md">
-        {[...Array(6)].map((_, i) => (
-          <div key={i} className="h-10 bg-gray-200 animate-pulse rounded-md"></div>
+
+      {/* Keyboard placeholder */}
+      <div className="flex h-40 w-full max-w-[800px] gap-1 rounded-lg border border-green-500/30 bg-black/40 p-3">
+        {[...Array(14)].map((_, i) => (
+          <div
+            key={i}
+            className="h-full flex-1 animate-pulse rounded-b-sm border border-white/10 bg-white/5"
+            style={{ animationDelay: `${i * 80}ms` }}
+          />
         ))}
       </div>
+
+      <div className="animate-pulse text-xs text-green-500/50">STAND_BY...</div>
     </div>
   );
-} 
+}

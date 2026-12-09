@@ -59,8 +59,13 @@ export function ResearchCard({ headingLevel = 3 }) {
   </article>;
 }
 
+// Same chip language as the card header (LABEL // value), so it reads as part of the terminal.
 export function OrcidLink() {
-  return <a href={researcher.orcidUrl} className="inline-flex flex-wrap items-center gap-2 rounded text-sm text-neutral-300 underline decoration-neutral-600 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-emerald-300"><span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#A6CE39] text-xs font-bold text-black">iD</span> ORCID: {researcher.orcid}</a>;
+  return <a href={researcher.orcidUrl} className="inline-flex max-w-full flex-wrap items-center gap-x-2 rounded-md border border-white/10 bg-black/60 px-3 py-1.5 font-mono text-xs text-neutral-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-emerald-300">
+    <span className="text-emerald-300">ORCID_ID</span>
+    <span aria-hidden="true" className="text-neutral-600">{'//'}</span>
+    <span>{researcher.orcid}</span>
+  </a>;
 }
 
 export default function Research() {

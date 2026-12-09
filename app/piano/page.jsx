@@ -406,7 +406,7 @@ export default function Piano() {
         {/* Cyberpunk Header */}
         <div className="text-center mb-12 relative">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tighter">
-            <HackerText text="SONIC_SYNTHESIS_TERMINAL" />
+            <HackerText text="SONIC_SYNTHESIS_TERMINAL" decodeOnMount />
           </h1>
           <div className="flex justify-center items-center gap-4 text-xs text-green-500/60 tracking-widest">
             <span>SYS_STATUS: {toneLoaded ? (isLoading ? "INITIALIZING..." : "ONLINE") : "CONNECTING..."}</span>

@@ -654,3 +654,106 @@ html {
 .presentation-page, .presentation-page * {
   cursor: auto !important;
 }
+/* Page transitions in the portfolio shell: the old screen cuts out like a
+   CRT losing signal, the new one flickers on while a scan beam sweeps down.
+   Classes come from the <ViewTransition> in LayoutContentRenderer. */
+::view-transition-old(.screen-out) {
+  animation: 140ms steps(1, end) both screen-out;
+}
+
+::view-transition-new(.screen-in) {
+  animation:
+    180ms steps(1, end) 140ms both screen-in,
+    320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both screen-settle;
+}
+
+@keyframes screen-out {
+  0% { opacity: 1; }
+  30% { opacity: 0.35; filter: brightness(1.8) saturate(0); transform: translateX(-4px); }
+  60% { opacity: 0.7; filter: brightness(1.2); transform: translateX(3px); }
+  100% { opacity: 0; }
+}
+
+@keyframes screen-in {
+  0% { opacity: 0; }
+  25% { opacity: 0.6; filter: brightness(1.7); }
+  45% { opacity: 0.2; }
+  65% { opacity: 0.85; filter: brightness(1.25); }
+  100% { opacity: 1; }
+}
+
+@keyframes screen-settle {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+
+/* Header, dock and cursor are their own layers, so the changing screen
+   never paints over them and they do not blink during a transition */
+[data-shell="portfolio"] { view-transition-name: shell-header; }
+[data-shell="dock"] { view-transition-name: shell-dock; }
+[data-shell="cursor"] { view-transition-name: shell-cursor; }
+
+::view-transition-old(shell-header),
+::view-transition-old(shell-dock),
+::view-transition-old(shell-cursor),
+::view-transition-old(scan-beam) {
+  display: none;
+}
+
+::view-transition-new(shell-header),
+::view-transition-new(shell-dock),
+::view-transition-new(shell-cursor),
+::view-transition-new(scan-beam) {
+  animation: none;
+}
+
+.scan-beam {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  view-transition-name: scan-beam;
+  background: linear-gradient(to bottom, rgba(0, 255, 70, 0), rgba(0, 255, 70, 0.1) 85%, rgba(200, 255, 215, 0.85)) no-repeat;
+  background-size: 100% 140px;
+  animation: scan-beam 460ms linear both;
+}
+
+@keyframes scan-beam {
+  from { background-position: 0 -140px; opacity: 1; }
+  85% { opacity: 1; }
+  to { background-position: 0 100vh; opacity: 0; }
+}
+
+/* Full page loads between this site and the standalone Hilbert16 explainer
+   (app/research/hilbert16/folha.html, which carries a copy of these rules)
+   get the same cut. The "crt" type keeps this away from in-app transitions. */
+@view-transition {
+  navigation: auto;
+  types: crt;
+}
+
+html:active-view-transition-type(crt)::view-transition-old(*) {
+  animation: 140ms steps(1, end) both screen-out;
+}
+
+html:active-view-transition-type(crt)::view-transition-new(root) {
+  animation:
+    180ms steps(1, end) 140ms both screen-in,
+    320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both screen-settle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .scan-beam {
+    display: none;
+  }
+}

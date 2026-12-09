@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { researchPreview, researcher, hilbert16 } from '../../components/researchData';
 import { ResearchCard, OrcidLink } from '../../components/Research';
+import HackerText from '../../components/ui/HackerText';
 
 export const metadata = {
   title: 'Research Lab',
@@ -13,7 +14,7 @@ export default function ResearchPage() {
   return <main className="mx-auto min-h-screen max-w-6xl space-y-8 px-5 pb-32 pt-28 text-white sm:px-8">
     <p className="font-mono text-xs tracking-widest text-emerald-300">~/RICKY_ALVES/RESEARCH</p>
     <header className="max-w-3xl space-y-4">
-      <h1 className="font-mono text-3xl font-semibold sm:text-5xl">Research Lab</h1>
+      <h1 className="font-mono text-3xl font-semibold sm:text-5xl"><HackerText text="Research Lab" decodeOnMount /></h1>
       <p className="text-lg leading-relaxed text-neutral-300">{researcher.name} · Independent researcher and software engineer. Exploring formal verification, dynamical systems and AI-assisted proof.</p>
       <OrcidLink />
     </header>
